@@ -26,13 +26,31 @@ export function EditPreferencesModal({
   currentPreferences, 
   onSave 
 }: EditPreferencesModalProps) {
-  const [price, setPrice] = useState([currentPreferences.price * 100]); // Convert to cents
-  const [dailyLimit, setDailyLimit] = useState(currentPreferences.dailyLimit);
-  const [sameBlockFirst, setSameBlockFirst] = useState(currentPreferences.sameBlockFirst);
-  const [quietHours, setQuietHours] = useState(currentPreferences.quietHours);
+  const getCurrentPreferenceState = () => ({
+    price: [currentPreferences.price * 100], // Convert to cents
+    dailyLimit: currentPreferences.dailyLimit,
+    sameBlockFirst: currentPreferences.sameBlockFirst,
+    quietHours: currentPreferences.quietHours,
+    batteryGuard: [currentPreferences.batteryGuard || 20],
+  });
+
+  const initialPreferenceState = getCurrentPreferenceState();
+  const [price, setPrice] = useState(initialPreferenceState.price);
+  const [dailyLimit, setDailyLimit] = useState(initialPreferenceState.dailyLimit);
+  const [sameBlockFirst, setSameBlockFirst] = useState(initialPreferenceState.sameBlockFirst);
+  const [quietHours, setQuietHours] = useState(initialPreferenceState.quietHours);
   const [quietStart, setQuietStart] = useState('21:00');
   const [quietEnd, setQuietEnd] = useState('07:00');
-  const [batteryGuard, setBatteryGuard] = useState([currentPreferences.batteryGuard || 20]);
+  const [batteryGuard, setBatteryGuard] = useState(initialPreferenceState.batteryGuard);
+
+  const resetFormState = () => {
+    const currentState = getCurrentPreferenceState();
+    setPrice(currentState.price);
+    setDailyLimit(currentState.dailyLimit);
+    setSameBlockFirst(currentState.sameBlockFirst);
+    setQuietHours(currentState.quietHours);
+    setBatteryGuard(currentState.batteryGuard);
+  };
 
   const handleSave = () => {
     const preferences = {
@@ -52,11 +70,7 @@ export function EditPreferencesModal({
 
   const handleCancel = () => {
     // Reset to current values
-    setPrice([currentPreferences.price * 100]);
-    setDailyLimit(currentPreferences.dailyLimit);
-    setSameBlockFirst(currentPreferences.sameBlockFirst);
-    setQuietHours(currentPreferences.quietHours);
-    setBatteryGuard([currentPreferences.batteryGuard || 20]);
+    resetFormState();
     onOpenChange(false);
   };
 
