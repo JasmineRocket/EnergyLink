@@ -26,30 +26,30 @@ export function EditPreferencesModal({
   currentPreferences, 
   onSave 
 }: EditPreferencesModalProps) {
-  const getCurrentPreferenceState = () => ({
-    price: [currentPreferences.price * 100], // Convert to cents
+  const getCurrState = () => ({
+    price: [currentPreferences.price * 100],
     dailyLimit: currentPreferences.dailyLimit,
     sameBlockFirst: currentPreferences.sameBlockFirst,
     quietHours: currentPreferences.quietHours,
     batteryGuard: [currentPreferences.batteryGuard || 20],
   });
 
-  const initialPreferenceState = getCurrentPreferenceState();
-  const [price, setPrice] = useState(initialPreferenceState.price);
-  const [dailyLimit, setDailyLimit] = useState(initialPreferenceState.dailyLimit);
-  const [sameBlockFirst, setSameBlockFirst] = useState(initialPreferenceState.sameBlockFirst);
-  const [quietHours, setQuietHours] = useState(initialPreferenceState.quietHours);
+  const currState = getCurrState();
+  const [price, setPrice] = useState(currState.price); // Convert to cents
+  const [dailyLimit, setDailyLimit] = useState(currState.dailyLimit);
+  const [sameBlockFirst, setSameBlockFirst] = useState(currState.sameBlockFirst);
+  const [quietHours, setQuietHours] = useState(currState.quietHours);
   const [quietStart, setQuietStart] = useState('21:00');
   const [quietEnd, setQuietEnd] = useState('07:00');
-  const [batteryGuard, setBatteryGuard] = useState(initialPreferenceState.batteryGuard);
+  const [batteryGuard, setBatteryGuard] = useState(currState.batteryGuard);
 
   const resetFormState = () => {
-    const currentState = getCurrentPreferenceState();
-    setPrice(currentState.price);
-    setDailyLimit(currentState.dailyLimit);
-    setSameBlockFirst(currentState.sameBlockFirst);
-    setQuietHours(currentState.quietHours);
-    setBatteryGuard(currentState.batteryGuard);
+    const nextState = getCurrState();
+    setPrice(nextState.price);
+    setDailyLimit(nextState.dailyLimit);
+    setSameBlockFirst(nextState.sameBlockFirst);
+    setQuietHours(nextState.quietHours);
+    setBatteryGuard(nextState.batteryGuard);
   };
 
   const handleSave = () => {
