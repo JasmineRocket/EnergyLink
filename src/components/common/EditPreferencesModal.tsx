@@ -26,13 +26,31 @@ export function EditPreferencesModal({
   currentPreferences, 
   onSave 
 }: EditPreferencesModalProps) {
-  const [price, setPrice] = useState([currentPreferences.price * 100]); // Convert to cents
-  const [dailyLimit, setDailyLimit] = useState(currentPreferences.dailyLimit);
-  const [sameBlockFirst, setSameBlockFirst] = useState(currentPreferences.sameBlockFirst);
-  const [quietHours, setQuietHours] = useState(currentPreferences.quietHours);
+  const getCurrState = () => ({
+    price: [currentPreferences.price * 100],
+    dailyLimit: currentPreferences.dailyLimit,
+    sameBlockFirst: currentPreferences.sameBlockFirst,
+    quietHours: currentPreferences.quietHours,
+    batteryGuard: [currentPreferences.batteryGuard || 20],
+  });
+
+  const currState = getCurrState();
+  const [price, setPrice] = useState(currState.price); // Convert to cents
+  const [dailyLimit, setDailyLimit] = useState(currState.dailyLimit);
+  const [sameBlockFirst, setSameBlockFirst] = useState(currState.sameBlockFirst);
+  const [quietHours, setQuietHours] = useState(currState.quietHours);
   const [quietStart, setQuietStart] = useState('21:00');
   const [quietEnd, setQuietEnd] = useState('07:00');
-  const [batteryGuard, setBatteryGuard] = useState([currentPreferences.batteryGuard || 20]);
+  const [batteryGuard, setBatteryGuard] = useState(currState.batteryGuard);
+
+  const resetFormState = () => {
+    const nextState = getCurrState();
+    setPrice(nextState.price);
+    setDailyLimit(nextState.dailyLimit);
+    setSameBlockFirst(nextState.sameBlockFirst);
+    setQuietHours(nextState.quietHours);
+    setBatteryGuard(nextState.batteryGuard);
+  };
 
   const handleSave = () => {
     const preferences = {
@@ -52,11 +70,7 @@ export function EditPreferencesModal({
 
   const handleCancel = () => {
     // Reset to current values
-    setPrice([currentPreferences.price * 100]);
-    setDailyLimit(currentPreferences.dailyLimit);
-    setSameBlockFirst(currentPreferences.sameBlockFirst);
-    setQuietHours(currentPreferences.quietHours);
-    setBatteryGuard([currentPreferences.batteryGuard || 20]);
+    resetFormState();
     onOpenChange(false);
   };
 
